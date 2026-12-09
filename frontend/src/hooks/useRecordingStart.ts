@@ -34,7 +34,7 @@ interface TranscriptConfig {
  * Handles both manual start (button click) and auto-start (from sidebar navigation).
  *
  * Features:
- * - Meeting title generation (format: Meeting DD_MM_YY_HH_MM_SS)
+ * - Meeting title generation (format: Reunião DD-MM-YY HHhMM)
  * - Transcript clearing on start
  * - Analytics tracking
  * - Recording notification display
@@ -65,7 +65,7 @@ export function useRecordingStart(
     const hours = String(now.getHours()).padStart(2, '0');
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const seconds = String(now.getSeconds()).padStart(2, '0');
-    return `Meeting ${day}_${month}_${year}_${hours}_${minutes}_${seconds}`;
+    return `Reunião ${day}-${month}-${year} ${hours}h${minutes}`;
   }, []);
 
   const getTranscriptionProvider = useCallback(async (): Promise<string> => {
