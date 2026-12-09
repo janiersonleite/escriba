@@ -1,45 +1,45 @@
 {
-      "name": "Retrospective (Agile)",
-      "description": "Sprint retrospective template for continuous improvement.",
-      "sections": [
-        {
-          "title": "Sprint",
-          "instruction": "Sprint name/number and date range",
-          "format": "string"
-        },
-        {
-          "title": "Attendance",
-          "instruction": "List of participants",
-          "format": "list"
-        },
-        {
-          "title": "Start Doing",
-          "instruction": "Actions or experiments to start next sprint",
-          "format": "list",
-          "item_format": "| **Idea** | **Proposer** |\n| --- | --- |"
-        },
-        {
-          "title": "Stop Doing",
-          "instruction": "Practices to stop",
-          "format": "list",
-          "item_format": "| **Practice** | **Reason** |\n| --- | --- |"
-        },
-        {
-          "title": "Continue Doing",
-          "instruction": "Practices to continue",
-          "format": "list",
-          "item_format": "| **Practice** | **Notes** |\n| --- | --- |"
-        },
-        {
-          "title": "Action Items",
-          "instruction": "Concrete experiments with owners and success metrics",
-          "format": "list",
-          "item_format": "| **Owner** | **Task** | **Due Date** | **Success Metric** |\n| --- | --- | --- | --- |"
-        },
-        {
-          "title": "Notes & Votes",
-          "instruction": "Summary and top-voted items",
-          "format": "paragraph"
-        }
-      ]
+  "name": "Retrospectiva (Ágil)",
+  "description": "Modelo de retrospectiva de sprint para melhoria contínua.",
+  "sections": [
+    {
+      "title": "Sprint",
+      "instruction": "Nome ou número da sprint e o período, se foram ditos; senão 'Não informado'.",
+      "format": "string"
+    },
+    {
+      "title": "Participantes",
+      "instruction": "Lista dos participantes. Não invente nomes.",
+      "format": "list"
+    },
+    {
+      "title": "Começar a fazer",
+      "instruction": "Ações ou experimentos para começar na próxima sprint. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
+      "format": "list",
+      "item_format": "| **Ideia** | **Quem propôs** |\n| --- | --- |"
+    },
+    {
+      "title": "Parar de fazer",
+      "instruction": "Práticas que devem parar. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
+      "format": "list",
+      "item_format": "| **Prática** | **Motivo** |\n| --- | --- |"
+    },
+    {
+      "title": "Continuar fazendo",
+      "instruction": "Práticas que devem continuar. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
+      "format": "list",
+      "item_format": "| **Prática** | **Observações** |\n| --- | --- |"
+    },
+    {
+      "title": "Tarefas",
+      "instruction": "Experimentos concretos com responsável e métrica de sucesso, somente se foram combinados de forma explícita. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
+      "format": "list",
+      "item_format": "| **Responsável** | **Tarefa** | **Prazo** | **Métrica de sucesso** |\n| --- | --- | --- | --- |"
+    },
+    {
+      "title": "Observações e votos",
+      "instruction": "Resumo e itens mais votados. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
+      "format": "paragraph"
     }
+  ]
+}

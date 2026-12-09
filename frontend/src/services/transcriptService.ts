@@ -9,6 +9,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen, UnlistenFn } from '@tauri-apps/api/event';
 import { TranscriptUpdate, Transcript } from '@/types';
 
+import { isNoiseSegment } from '@/lib/transcriptNoise';
 export interface TranscriptionStatus {
   chunks_in_queue: number;
   is_processing: boolean;
@@ -56,6 +57,7 @@ export class TranscriptService {
    */
   async onTranscriptUpdate(callback: (update: TranscriptUpdate) => void): Promise<UnlistenFn> {
     return listen<TranscriptUpdate>('transcript-update', (event) => {
+      if (isNoiseSegment(event.payload.text)) return;
       callback(event.payload);
     });
   }

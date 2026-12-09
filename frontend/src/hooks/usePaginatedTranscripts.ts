@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Transcript, MeetingMetadata, PaginatedTranscriptsResponse, TranscriptSegmentData } from "@/types";
 
+import { dropNoiseSegments } from '@/lib/transcriptNoise';
 const DEFAULT_PAGE_SIZE = 100;
 
 interface UsePaginatedTranscriptsProps {
@@ -116,7 +117,7 @@ export function usePaginatedTranscripts({
             );
 
             if (!isCurrentRequest(requestId)) return [];
-            const newTranscripts = response.transcripts;
+            const newTranscripts = dropNoiseSegments(response.transcripts);
 
             if (append) {
                 setTranscripts(prev => {

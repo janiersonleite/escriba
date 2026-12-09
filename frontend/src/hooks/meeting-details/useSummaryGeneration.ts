@@ -19,6 +19,7 @@ import {
 } from '@/lib/summary-language-preferences';
 import { parseSummaryContent, readSummaryMetadata } from '@/lib/summary-content';
 
+import { dropNoiseSegments } from '@/lib/transcriptNoise';
 async function resolveSummaryLanguage(
   meetingId: string,
   transcriptTexts: string[]
@@ -425,10 +426,10 @@ export function useSummaryGeneration({
       }) as { transcripts: Transcript[]; total_count: number; has_more: boolean };
 
       console.log(`✅ Fetched ${allData.transcripts.length} transcripts from database`);
-      return allData.transcripts;
+      return dropNoiseSegments(allData.transcripts);
     } catch (error) {
       console.error('❌ Error fetching all transcripts:', error);
-      toast.error('Failed to fetch transcripts for summary generation');
+      toast.error('Falha ao buscar as transcrições para gerar o resumo');
       return [];
     }
   }, []);

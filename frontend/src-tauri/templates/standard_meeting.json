@@ -1,26 +1,31 @@
 {
-  "name": "Standard Meeting Notes",
-  "description": "A standard template for general meetings, focusing on key outcomes and actions.",
+  "name": "Reunião Padrão (PT-BR)",
+  "description": "Ata geral em português do Brasil, com decisões e tarefas com responsável e prazo.",
   "sections": [
     {
-      "title": "Summary",
-      "instruction": "Provide a brief, one-paragraph executive summary of the entire meeting.",
+      "title": "Resumo",
+      "instruction": "Escreva em português do Brasil um resumo executivo de um parágrafo sobre toda a reunião. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "paragraph"
     },
     {
-      "title": "Key Decisions",
-      "instruction": "List the most important decisions made during the meeting.",
+      "title": "Participantes",
+      "instruction": "Liste os participantes que falaram ou foram citados. Não invente nomes que não aparecem na transcrição.",
       "format": "list"
     },
     {
-      "title": "Action Items",
-      "instruction": "List all assigned tasks with their owners and due date. Always add reference transcript segment and timestamp in the table.",
-      "format": "list",
-      "item_format": "| **Owner** | Task | Due | Reference Transcript Segment | Segment Time stamp |\n| --- | --- | --- | --- | --- |"
+      "title": "Decisões",
+      "instruction": "Liste as decisões tomadas na reunião. Se nenhuma decisão foi tomada, escreva 'Nenhuma decisão registrada'. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
+      "format": "list"
     },
     {
-      "title": "Discussion Highlights",
-      "instruction": "Summarize the main topics of discussion, key arguments, and important insights.",
+      "title": "Tarefas",
+      "instruction": "Liste todas as tarefas combinadas, com responsável e prazo quando mencionados. Se o responsável ou o prazo não foram ditos, escreva 'Não definido'. Não invente responsáveis. Inclua o trecho da transcrição e o horário de referência. Registre somente tarefas combinadas de forma explícita (alguém se comprometeu ou foi pedido a fazer). Não transforme perguntas, opiniões ou comentários em tarefas. Se não houver tarefa combinada, escreva 'Nenhuma tarefa combinada'. O trecho da transcrição deve ser copiado literalmente de um único ponto da transcrição, sem juntar partes diferentes. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
+      "format": "list",
+      "item_format": "| **Responsável** | Tarefa | Prazo | Trecho da transcrição | Horário |\n| --- | --- | --- | --- | --- |"
+    },
+    {
+      "title": "Pontos de Discussão",
+      "instruction": "Resuma os principais assuntos discutidos, argumentos relevantes e riscos levantados. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "paragraph"
     }
   ]
