@@ -23,7 +23,7 @@ export function BetaSettings() {
         <div className="text-sm text-yellow-800">
           <p className="font-medium">Beta Features</p>
           <p className="mt-1">
-            These features are still being tested. You may encounter issues, and we appreciate your feedback.
+            Estes recursos ainda estão em teste. Você pode encontrar problemas, e agradecemos o seu feedback.
           </p>
         </div>
       </div>

@@ -177,7 +177,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       <div>
         <h3 className="text-lg font-semibold mb-4">Recording Settings</h3>
         <p className="text-sm text-gray-600 mb-6">
-          Configure how your audio recordings are saved during meetings.
+          Configure como as gravações de áudio são salvas durante as reuniões.
         </p>
       </div>
 
@@ -186,7 +186,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
         <div className="flex-1">
           <div className="font-medium">Salvar gravações de áudio</div>
           <div className="text-sm text-gray-600">
-            Automatically save audio files when recording stops
+            Salvar os arquivos de áudio automaticamente quando a gravação parar
           </div>
         </div>
         <Switch
@@ -209,7 +209,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
               className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
             >
               <FolderOpen className="w-4 h-4" />
-              Open Folder
+              Abrir pasta
             </button>
           </div>
 
@@ -238,7 +238,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
         <div className="flex-1">
           <div className="font-medium">Recording Start Notification</div>
           <div className="text-sm text-gray-600">
-            Show reminder to inform participants when recording starts
+            Mostrar lembrete para avisar os participantes quando a gravação começar
           </div>
         </div>
         <Switch
@@ -252,7 +252,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
         <div className="border-t pt-6">
           <h4 className="text-base font-medium text-gray-900 mb-4">Default Audio Devices</h4>
           <p className="text-sm text-gray-600 mb-4">
-            Set your preferred microphone and system audio devices for recording. These will be automatically selected when starting new recordings.
+            Defina o microfone e o dispositivo de áudio do sistema preferidos para gravar. Eles serão selecionados automaticamente ao iniciar novas gravações.
           </p>
 
           {isRecording && (
@@ -261,7 +261,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
               aria-live="polite"
               className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md p-2 mb-4"
             >
-              Device selection is locked while a recording is in progress. Connecting a new device mid-recording will not switch to it. Stop the current meeting to change devices.
+              A seleção de dispositivos fica bloqueada durante a gravação. Conectar um novo dispositivo no meio da gravação não troca o dispositivo em uso. Pare a reunião atual para trocar.
             </p>
           )}
 

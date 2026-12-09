@@ -22,8 +22,8 @@ export function SummaryLanguageSettings() {
         <h3 className="text-lg font-semibold text-gray-900">Summary Language</h3>
       </div>
       <p className="text-sm text-gray-600 mb-4">
-        Pin one language as the default for new meetings. Unpinned languages remain as
-        quick-switch options in the summary generator. Auto uses the dominant transcript language.
+        Fixe um idioma como padrão para novas reuniões. Os idiomas não fixados continuam como
+        opções de troca rápida no gerador de resumo. O Automático usa o idioma predominante da transcrição.
       </p>
 
       <div className="flex flex-wrap items-center gap-2">

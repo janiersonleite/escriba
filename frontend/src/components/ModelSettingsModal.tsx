@@ -883,7 +883,7 @@ export function ModelSettingsModal({
                 <SelectValue placeholder="Selecionar provedor" />
               </SelectTrigger>
               <SelectContent className="max-h-64 overflow-y-auto">
-                <SelectItem value="builtin-ai">Built-in AI (Offline, No API needed)</SelectItem>
+                <SelectItem value="builtin-ai">IA integrada (offline, sem precisar de API)</SelectItem>
                 <SelectItem value="claude">Claude</SelectItem>
                 <SelectItem value="custom-openai">Custom Server (OpenAI)</SelectItem>
                 <SelectItem value="groq">Groq</SelectItem>
@@ -966,7 +966,7 @@ export function ModelSettingsModal({
                 className="mt-1"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Base URL of the OpenAI-compatible API
+                URL base da API compatível com OpenAI
               </p>
             </div>
 
@@ -980,7 +980,7 @@ export function ModelSettingsModal({
                 className="mt-1"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Model identifier to use for requests
+                Identificador do modelo usado nas requisições
               </p>
             </div>
 
@@ -1067,12 +1067,12 @@ export function ModelSettingsModal({
               {isTestingConnection ? (
                 <>
                   <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                  Testing Connection...
+                  Testando conexão...
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="mr-2 h-4 w-4" />
-                  Test Connection
+                  Testar conexão
                 </>
               )}
             </Button>
@@ -1140,7 +1140,7 @@ export function ModelSettingsModal({
             {!isEndpointSectionCollapsed && (
               <>
                 <p className="text-sm text-muted-foreground mt-1 mb-2">
-                  Leave empty or enter a custom endpoint (e.g., http://x.yy.zz:11434)
+                  Deixe vazio ou informe um endpoint personalizado (ex.: http://x.yy.zz:11434)
                 </p>
                 <div className="flex gap-2 mt-1">
                   <div className="relative flex-1">
@@ -1179,7 +1179,7 @@ export function ModelSettingsModal({
                     {isLoadingOllama ? (
                       <>
                         <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                        Fetching...
+                        Buscando...
                       </>
                     ) : (
                       <>
@@ -1236,7 +1236,7 @@ export function ModelSettingsModal({
                   <div className="space-y-4">
                     <Alert className="border-orange-500 bg-orange-50">
                       <AlertDescription className="text-orange-800">
-                        Ollama is not installed or not running. Please download and install Ollama to use local models.
+                        O Ollama não está instalado ou não está em execução. Baixe e instale o Ollama para usar modelos locais.
                       </AlertDescription>
                     </Alert>
                     <Button
@@ -1246,7 +1246,7 @@ export function ModelSettingsModal({
                       className="w-full bg-blue-600 hover:bg-blue-700"
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
-                      Download Ollama
+                      Baixar o Ollama
                     </Button>
                     <div className="text-sm text-muted-foreground text-center">
                       After installing Ollama, restart this application and click "Buscar modelos" to continue.
@@ -1274,12 +1274,12 @@ export function ModelSettingsModal({
                           {isDownloading('gemma3:1b') ? (
                             <>
                               <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                              Downloading gemma3:1b...
+                              Baixando gemma3:1b...
                             </>
                           ) : (
                             <>
                               <Download className="mr-2 h-4 w-4" />
-                              Download gemma3:1b (Recommended, ~800MB)
+                              Baixar gemma3:1b (Recomendado, ~800MB)
                             </>
                           )}
                         </Button>
@@ -1386,10 +1386,10 @@ export function ModelSettingsModal({
         <div className="flex items-center justify-between">
           <div className="flex-1">
             <Label htmlFor="auto-generate" className="text-base font-medium">
-              Auto-generate summaries
+              Gerar resumos automaticamente
             </Label>
             <p className="text-sm text-muted-foreground mt-1">
-              Automatically generate summary when opening meetings without one
+              Gera o resumo automaticamente ao abrir reuniões que ainda não têm um
             </p>
           </div>
           <Switch

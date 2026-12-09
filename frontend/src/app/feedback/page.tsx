@@ -7,34 +7,9 @@ import { toast } from 'sonner';
 
 const cards = [
   {
-    title: 'Report a bug or suggest a feature',
-    description: 'Report a bug or suggest a feature on GitHub. Your feedback helps shape Meetily.',
-    links: [{ label: 'Open GitHub issues', url: 'https://github.com/Zackriya-Solutions/meetily/issues/new/choose' }],
-  },
-  {
-    title: 'Join us on Discord',
-    description: 'Ask questions, get help, and share ideas with people using and building Meetily.',
-    links: [{ label: 'Join the server', url: 'https://discord.gg/crRymMQBFH' }],
-  },
-  {
-    title: 'Find us on socials',
-    description: 'Follow Meetily for product updates and conversations with the community.',
-    links: [
-      { label: 'X', url: 'https://x.com/meetilyai/', icon: 'x' },
-      { label: 'Reddit', url: 'https://www.reddit.com/r/meetily/', icon: 'reddit' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/company/106363062/', icon: 'linkedin' },
-      { label: 'YouTube', url: 'https://www.youtube.com/@meetily', icon: 'youtube' },
-    ],
-  },
-  {
-    title: 'Evaluating Meetily for your team?',
-    description: 'Explore deployment and support options for using Meetily across your organization.',
-    links: [{ label: 'Explore team options', url: 'https://meetily.ai/enterprise?utm_source=open-source' }],
-  },
-  {
-    title: 'Need more from Meetily?',
-    description: 'Get speaker identification, automatic meeting detection, and API, CLI, and MCP access with Meetily PRO.',
-    links: [{ label: 'Explore PRO', url: 'https://meetily.ai/pro?utm_source=open-source' }],
+    title: 'Relatar um problema ou sugerir um recurso',
+    description: 'Abra uma issue no GitHub do Escriba. Seu feedback ajuda a melhorar o app.',
+    links: [{ label: 'Abrir issues no GitHub', url: 'https://github.com/janiersonleite/escriba/issues' }],
   },
 ];
 
@@ -43,7 +18,7 @@ async function openExternalLink(url: string) {
     await invoke('open_external_url', { url });
   } catch (error) {
     console.error('Failed to open feedback link:', error);
-    toast.error('Could not open this link. Please check your default browser and try again.');
+    toast.error('Não foi possível abrir este link. Verifique o navegador padrão e tente novamente.');
   }
 }
 
@@ -59,7 +34,7 @@ export default function FeedbackPage() {
           className="flex items-center gap-2 rounded text-gray-600 transition-colors hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          Back
+          Voltar
         </button>
         <h1 className="mt-6 mb-8 text-2xl font-medium text-gray-900">Enviar feedback</h1>
 
