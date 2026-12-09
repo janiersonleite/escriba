@@ -77,7 +77,7 @@ export const ComplianceNotification: React.FC<ComplianceNotificationProps> = ({
           <div className="flex items-center gap-1">
             <AlertTriangle className="h-3 w-3 text-amber-500 flex-shrink-0" />
             <h3 className="text-xs font-semibold text-gray-900">
-              Recording Notice
+              Aviso de gravação
             </h3>
           </div>
           <button
@@ -91,11 +91,11 @@ export const ComplianceNotification: React.FC<ComplianceNotificationProps> = ({
         {/* Content */}
         <div className="mb-2">
           <p className="text-xs text-gray-600 mb-1">
-            Inform participants about recording.
+            Informe os participantes sobre a gravação.
           </p>
           <div className="bg-amber-50 border border-amber-200 rounded p-1">
             <p className="text-xs text-amber-800 font-medium">
-              US compliance required
+              Boa prática recomendada
             </p>
           </div>
         </div>

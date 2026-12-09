@@ -529,7 +529,7 @@ export function DownloadProgressStep() {
                 <div>
                   <p className="font-medium">You can continue while this finishes</p>
                   <p className="text-gray-700 mt-1">
-                    Download will continue in the background.
+                    O download continuará em segundo plano.
                   </p>
                 </div>
               </div>

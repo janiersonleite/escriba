@@ -72,11 +72,11 @@ export function BluetoothPlaybackWarning({
       <div className="flex items-start justify-between w-full">
         <div className="flex-1">
           <AlertTitle className="text-yellow-900 font-semibold">
-            Bluetooth Playback Detected
+            Reprodução por Bluetooth detectada
           </AlertTitle>
           <AlertDescription className="text-yellow-800 mt-1">
             You're using <strong>{deviceName}</strong> for playback.
-            Recordings may sound distorted or sped up through Bluetooth devices.
+            As gravações podem soar distorcidas ou aceleradas em dispositivos Bluetooth.
             For accurate review, please use <strong>computer speakers</strong> or{' '}
             <strong>wired headphones</strong>.
             <br />

@@ -73,8 +73,8 @@ export function SetupOverviewStep() {
                                 </button>
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs text-sm">
-                                You can also select external AI providers like OpenAI, Claude, or
-                                Ollama for summary generation in settings.
+                                Você também pode escolher provedores de IA externos, como OpenAI, Claude ou
+                                Ollama, para gerar resumos, nas configurações.
                                 </TooltipContent>
                             </Tooltip>
                             </TooltipProvider>
@@ -94,16 +94,16 @@ export function SetupOverviewStep() {
             onClick={handleContinue}
             className="w-full h-11 bg-gray-900 hover:bg-gray-800 text-white"
           >
-            Let's Go
+            Vamos lá
           </Button>
           <div className="text-center">
             <a
-              href="https://github.com/Zackriya-Solutions/meeting-minutes"
+              href="https://github.com/janiersonleite/escriba/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-gray-600 hover:underline"
             >
-              Report issues on GitHub
+              Reportar problemas no GitHub
             </a>
           </div>
         </div>

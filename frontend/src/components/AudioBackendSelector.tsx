@@ -92,7 +92,7 @@ export function AudioBackendSelector({
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         <label className="text-sm font-medium text-gray-700">
-          System Audio Backend
+          Backend de áudio do sistema
         </label>
         <div className="relative">
           <button
@@ -114,7 +114,7 @@ export function AudioBackendSelector({
                 ))}
               </ul>
               <p className="mt-2 text-gray-300">
-                Try different backends to find which works best for your system.
+                Teste backends diferentes para encontrar o que funciona melhor no seu sistema.
               </p>
             </div>
           )}

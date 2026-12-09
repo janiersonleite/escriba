@@ -287,7 +287,7 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
                 </button>
               </TooltipTrigger>
               <TooltipContent className="max-w-xs">
-                Choose a mic to record. Default follows your system’s selected microphone.
+                Escolha um microfone para gravar. O padrão segue o microfone selecionado no sistema.
               </TooltipContent>
             </Tooltip>
           </div>
@@ -375,7 +375,7 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
                 </button>
               </TooltipTrigger>
               <TooltipContent className="max-w-xs">
-                Choose audio to record. Default follows your system’s selected output.
+                Escolha o áudio a gravar. O padrão segue a saída selecionada no sistema.
               </TooltipContent>
             </Tooltip>
           </div>
