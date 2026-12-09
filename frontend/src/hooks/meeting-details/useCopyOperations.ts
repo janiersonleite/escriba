@@ -84,8 +84,8 @@ export function useCopyOperations({
       return `[${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}]`;
     };
 
-    const header = `# Transcript of the Meeting: ${meeting.id} - ${meetingTitle ?? meeting.title}\n\n`;
-    const date = `## Date: ${new Date(meeting.created_at).toLocaleDateString()}\n\n`;
+    const header = `# Transcrição da reunião: ${meetingTitle ?? meeting.title}\n\n`;
+    const date = `## Data: ${new Date(meeting.created_at).toLocaleDateString('pt-BR')}\n\n`;
     const fullTranscript = allTranscripts
       .map(t => `${formatTime(t.audio_start_time, t.timestamp)} ${t.text}  `)
       .join('\n');
@@ -108,7 +108,7 @@ export function useCopyOperations({
   // Copy summary to clipboard
   const handleCopySummary = useCallback(async () => {
     if (!hasVisibleSummaryContent(aiSummary)) {
-      toast.error('No summary content available to copy');
+      toast.error('Nenhum conteúdo de resumo disponível para copiar');
       return;
     }
     try {
@@ -157,19 +157,19 @@ export function useCopyOperations({
       // If still no summary content, show message
       if (!summaryMarkdown.trim()) {
         console.error('❌ No summary content available to copy');
-        toast.error('No summary content available to copy');
+        toast.error('Nenhum conteúdo de resumo disponível para copiar');
         return;
       }
 
       // Build metadata header
-      const header = `# Meeting Summary: ${meetingTitle}\n\n`;
-      const metadata = `**Meeting ID:** ${meeting.id}\n**Date:** ${new Date(meeting.created_at).toLocaleDateString('en-US', {
+      const header = `# Resumo da reunião: ${meetingTitle}\n\n`;
+      const metadata = `**ID da reunião:** ${meeting.id}\n**Data:** ${new Date(meeting.created_at).toLocaleString('pt-BR', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
         hour: '2-digit',
         minute: '2-digit'
-      })}\n**Copied on:** ${new Date().toLocaleDateString('en-US', {
+      })}\n**Copiado em:** ${new Date().toLocaleString('pt-BR', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',

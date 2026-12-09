@@ -4,12 +4,12 @@
   "sections": [
     {
       "title": "Resumo do Incidente",
-      "instruction": "Em português do Brasil, descreva em um parágrafo o que aconteceu, qual sistema ou serviço foi afetado e qual é o status atual (em investigação, mitigado ou resolvido). Use apenas o que foi dito na reunião.",
+      "instruction": "Em português do Brasil, descreva em um parágrafo o que aconteceu, qual sistema ou serviço foi afetado e qual é o status atual (em investigação, mitigado ou resolvido). Use apenas o que foi dito na reunião. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "paragraph"
     },
     {
       "title": "Impacto",
-      "instruction": "Descreva quem ou o que foi impactado (usuários, serviços, ambientes) e a gravidade, se mencionada. Se o impacto não foi citado, escreva 'Não informado'.",
+      "instruction": "Descreva quem ou o que foi impactado (usuários, serviços, ambientes) e a gravidade, se mencionada. Se o impacto não foi citado, escreva 'Não informado'. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "paragraph"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "title": "Causa Raiz",
-      "instruction": "Registre a causa raiz apontada pelo time. Se ainda for hipótese, deixe claro que é uma hipótese e diga o que falta confirmar. Não conclua além do que foi dito.",
+      "instruction": "Registre a causa raiz apontada pelo time. Se ainda for hipótese, deixe claro que é uma hipótese e diga o que falta confirmar. Não conclua além do que foi dito. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "paragraph"
     },
     {
@@ -30,7 +30,7 @@
     },
     {
       "title": "Ações de Acompanhamento",
-      "instruction": "Liste as tarefas pendentes, com responsável e prazo quando mencionados. Se faltar responsável ou prazo, escreva 'Não definido'. Não invente responsáveis. Inclua o trecho da transcrição e o horário de referência.",
+      "instruction": "Liste as tarefas pendentes, com responsável e prazo quando mencionados. Se faltar responsável ou prazo, escreva 'Não definido'. Não invente responsáveis. Inclua o trecho da transcrição e o horário de referência. Registre somente tarefas combinadas de forma explícita (alguém se comprometeu ou foi pedido a fazer). Não transforme perguntas, opiniões ou comentários em tarefas. Se não houver tarefa combinada, escreva 'Nenhuma tarefa combinada'. O trecho da transcrição deve ser copiado literalmente de um único ponto da transcrição, sem juntar partes diferentes. Use apenas o que foi dito na transcrição. Não deduza datas, meses, nomes, cargos ou relações entre pessoas que não foram ditos; se faltar, escreva 'Não informado'. Se não ficar claro quem disse algo, não atribua a ninguém.",
       "format": "list",
       "item_format": "| **Responsável** | Ação | Prazo | Trecho da transcrição | Horário |\n| --- | --- | --- | --- | --- |"
     },
