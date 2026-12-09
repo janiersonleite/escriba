@@ -1,0 +1,43 @@
+{
+  "name": "Ata de Incidente (Casper)",
+  "description": "Ata de reunião de incidente do time Casper: impacto, linha do tempo, causa, ações de contenção e follow-ups.",
+  "sections": [
+    {
+      "title": "Resumo do Incidente",
+      "instruction": "Em português do Brasil, descreva em um parágrafo o que aconteceu, qual sistema ou serviço foi afetado e qual é o status atual (em investigação, mitigado ou resolvido). Use apenas o que foi dito na reunião.",
+      "format": "paragraph"
+    },
+    {
+      "title": "Impacto",
+      "instruction": "Descreva quem ou o que foi impactado (usuários, serviços, ambientes) e a gravidade, se mencionada. Se o impacto não foi citado, escreva 'Não informado'.",
+      "format": "paragraph"
+    },
+    {
+      "title": "Linha do Tempo",
+      "instruction": "Liste em ordem cronológica os eventos principais: detecção, acionamento do time, hipóteses, mudanças feitas, mitigação e resolução. Use os horários ditos na reunião; se não houver horário, use o horário da transcrição.",
+      "format": "list",
+      "item_format": "| Horário | Evento | Quem |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Causa Raiz",
+      "instruction": "Registre a causa raiz apontada pelo time. Se ainda for hipótese, deixe claro que é uma hipótese e diga o que falta confirmar. Não conclua além do que foi dito.",
+      "format": "paragraph"
+    },
+    {
+      "title": "Ações de Contenção e Correção",
+      "instruction": "Liste o que já foi feito para conter ou corrigir o problema e o resultado de cada ação.",
+      "format": "list"
+    },
+    {
+      "title": "Ações de Acompanhamento",
+      "instruction": "Liste as tarefas pendentes, com responsável e prazo quando mencionados. Se faltar responsável ou prazo, escreva 'Não definido'. Não invente responsáveis. Inclua o trecho da transcrição e o horário de referência.",
+      "format": "list",
+      "item_format": "| **Responsável** | Ação | Prazo | Trecho da transcrição | Horário |\n| --- | --- | --- | --- | --- |"
+    },
+    {
+      "title": "Pontos em Aberto",
+      "instruction": "Liste dúvidas, riscos e decisões que ficaram sem resposta na reunião.",
+      "format": "list"
+    }
+  ]
+}
