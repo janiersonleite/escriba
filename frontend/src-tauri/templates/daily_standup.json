@@ -1,38 +1,38 @@
 {
-  "name": "Daily Standup",
-  "description": "Time-boxed daily updates for engineering/product teams.",
+  "name": "Daily (reunião diária)",
+  "description": "Atualizações rápidas e com tempo marcado para times de engenharia e produto.",
   "sections": [
     {
-      "title": "Date",
-      "instruction": "YYYY-MM-DD",
+      "title": "Data",
+      "instruction": "AAAA-MM-DD. Use a data da reunião somente se ela foi dita; senão escreva 'Não informado'.",
       "format": "string"
     },
     {
-      "title": "Attendees",
-      "instruction": "List of participants present",
+      "title": "Participantes",
+      "instruction": "Lista dos participantes presentes. Não invente nomes.",
       "format": "list"
     },
     {
-      "title": "Yesterday",
-      "instruction": "What I completed yesterday (short bullets)",
+      "title": "Ontem",
+      "instruction": "O que foi concluído ontem (tópicos curtos). Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
       "format": "list",
-      "example_item_format": "| **Owner** | **Completed Work** |\n| --- | --- |"
+      "example_item_format": "| **Responsável** | **Trabalho concluído** |\n| --- | --- |"
     },
     {
-      "title": "Today",
-      "instruction": "Planned work for today (short bullets)",
+      "title": "Hoje",
+      "instruction": "O que está planejado para hoje (tópicos curtos). Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
       "format": "list",
-      "example_item_format": "| **Owner** | **Planned Work** |\n| --- | --- |"
+      "example_item_format": "| **Responsável** | **Trabalho planejado** |\n| --- | --- |"
     },
     {
-      "title": "Blockers",
-      "instruction": "Any impediments and owner if known",
+      "title": "Impedimentos",
+      "instruction": "Impedimentos citados e o responsável, se for conhecido. Use apenas o que foi dito. Se faltar informação, escreva 'Não informado'.",
       "format": "list",
-      "item_format": "| **Owner** | **Blocker** | Impact |\n| --- | --- | --- |"
+      "item_format": "| **Responsável** | **Impedimento** | Impacto |\n| --- | --- | --- |"
     },
     {
-      "title": "Notes",
-      "instruction": "Optional quick notes or announcements",
+      "title": "Observações",
+      "instruction": "Avisos ou anotações rápidas, se houver.",
       "format": "paragraph"
     }
   ]

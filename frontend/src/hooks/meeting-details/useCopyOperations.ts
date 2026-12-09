@@ -6,6 +6,7 @@ import Analytics from '@/lib/analytics';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
 import { hasVisibleSummaryContent } from '@/lib/summary-content';
 
+import { dropNoiseSegments } from '@/lib/transcriptNoise';
 interface UseCopyOperationsProps {
   meeting: any;
   transcripts: Transcript[];
@@ -49,10 +50,10 @@ export function useCopyOperations({
       }) as { transcripts: Transcript[]; total_count: number; has_more: boolean };
 
       console.log(`✅ Fetched ${allData.transcripts.length} transcripts from database for copying`);
-      return allData.transcripts;
+      return dropNoiseSegments(allData.transcripts);
     } catch (error) {
       console.error('❌ Error fetching all transcripts:', error);
-      toast.error('Failed to fetch transcripts for copying');
+      toast.error('Falha ao buscar as transcrições para copiar');
       return [];
     }
   }, []);
