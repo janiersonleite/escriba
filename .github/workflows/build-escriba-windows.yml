@@ -1,0 +1,125 @@
+name: "Escriba - Build Windows (.exe)"
+
+# Gera o instalador do Escriba (NSIS .exe e MSI) na nuvem, sem assinatura de código.
+# Dispara a cada push na branch "build-exe" ou manualmente (Actions > Run workflow).
+on:
+  push:
+    branches: [build-exe]
+  workflow_dispatch:
+    inputs:
+      vulkan:
+        description: "Acelerar a transcrição com Vulkan (GPU)"
+        required: true
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST_BACKTRACE: 1
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Rust 1.99.1
+        # Versão fixada, igual ao workflow original do Meetily (compatibilidade com tauri-build e ort-sys).
+        uses: dtolnay/rust-toolchain@1.99.1
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Configure portable Windows native build
+        id: windows-portability
+        shell: pwsh
+        run: |
+          $cmakeHook = (Join-Path $env:GITHUB_WORKSPACE ".github/force-portable-ggml.cmake").Replace('\', '/')
+          "CMAKE_PROJECT_INCLUDE=$cmakeHook" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "RUSTFLAGS=-C target-cpu=x86-64-v2" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $buildDirectory = "target/x86_64-pc-windows-msvc/release"
+          $configPath = (Join-Path $env:RUNNER_TEMP "tauri.windows-portable.conf.json").Replace('\', '/')
+          @{
+            build = @{
+              beforeBundleCommand = @{
+                script = "node .github/verify-portable-ggml.cjs $buildDirectory"
+                cwd = $env:GITHUB_WORKSPACE
+              }
+            }
+          } | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Encoding utf8
+          "config=$configPath" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+          prefix-key: escriba-windows-v1
+
+      - name: Install Vulkan SDK
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.vulkan }}
+        uses: humbletim/install-vulkan-sdk@v1.2
+        with:
+          version: 1.4.309.0
+          cache: true
+
+      - name: Install frontend dependencies
+        shell: pwsh
+        run: |
+          cd frontend
+          pnpm install --frozen-lockfile
+
+      - name: Build llama-helper sidecar
+        shell: pwsh
+        run: |
+          # llama.cpp não compila com OpenSSL 4 e o helper não usa HTTPS.
+          $env:CMAKE_DISABLE_FIND_PACKAGE_OpenSSL = "TRUE"
+          cargo build --release -p llama-helper
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          New-Item -ItemType Directory -Force -Path "frontend/src-tauri/binaries" | Out-Null
+          Copy-Item "target/release/llama-helper.exe" -Destination "frontend/src-tauri/binaries/llama-helper-x86_64-pc-windows-msvc.exe"
+          Get-ChildItem "frontend/src-tauri/binaries/"
+
+      - name: Build Escriba installer
+        shell: pwsh
+        working-directory: frontend
+        run: |
+          $features = @()
+          if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.vulkan }}" -eq "true") {
+            $features = @("--features", "vulkan")
+          }
+          pnpm exec tauri build --target x86_64-pc-windows-msvc --config "${{ steps.windows-portability.outputs.config }}" --bundles nsis,msi -- @features
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: List build artifacts
+        shell: bash
+        run: |
+          find target/x86_64-pc-windows-msvc/release/bundle -type f \( -name "*.msi" -o -name "*.exe" \) -exec ls -lh {} \;
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: escriba-windows-x64
+          path: |
+            target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+          retention-days: 30
+          if-no-files-found: error
