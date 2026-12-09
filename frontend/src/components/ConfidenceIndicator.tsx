@@ -24,10 +24,10 @@ export const ConfidenceIndicator: React.FC<ConfidenceIndicatorProps> = ({
 
   // Get descriptive label for accessibility
   const getConfidenceLabel = (conf: number): string => {
-    if (conf >= 0.8) return 'High confidence';
-    if (conf >= 0.7) return 'Good confidence';
-    if (conf >= 0.4) return 'Medium confidence';
-    return 'Low confidence';
+    if (conf >= 0.8) return 'Alta confiança';
+    if (conf >= 0.7) return 'Boa confiança';
+    if (conf >= 0.4) return 'Confiança média';
+    return 'Baixa confiança';
   };
 
   const confidencePercent = (confidence * 100).toFixed(0);
@@ -38,7 +38,7 @@ export const ConfidenceIndicator: React.FC<ConfidenceIndicatorProps> = ({
     <div
       className="flex items-center gap-1"
       title={`${confidencePercent}% confidence - ${label}`}
-      aria-label={`Transcription confidence: ${confidencePercent}%`}
+      aria-label={`Confiança da transcrição: ${confidencePercent}%`}
     >
       <div
         className={`w-2 h-2 rounded-full ${colorClass} transition-colors duration-200`}

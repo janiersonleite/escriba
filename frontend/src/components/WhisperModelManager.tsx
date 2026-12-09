@@ -251,7 +251,7 @@ export function ModelManager({
           progressThrottleRef.current.delete(modelName);
 
           toast.success(`${getModelIcon(model?.accuracy || 'Good')} ${displayName} ready!`, {
-            description: 'Model downloaded and ready to use',
+            description: 'Modelo baixado e pronto para uso',
             duration: 4000
           });
 
@@ -295,7 +295,7 @@ export function ModelManager({
             description: error,
             duration: 6000,
             action: {
-              label: 'Retry',
+              label: 'Tentar novamente',
               onClick: () => downloadModel(modelName)
             }
           });
@@ -338,7 +338,7 @@ export function ModelManager({
       if (outcome === 'pending') {
         reconcileCancellation(modelName);
         toast.info(`Cancelling ${displayName}...`, {
-          description: 'The download is still shutting down. Retry will be available when cleanup completes.',
+          description: 'O download ainda está sendo encerrado. Tentar novamente ficará disponível quando a limpeza terminar.',
           duration: 4000
         });
         return;
@@ -375,7 +375,7 @@ export function ModelManager({
       );
 
       toast.info(`Downloading ${displayName}...`, {
-        description: 'This may take a few minutes',
+        description: 'Isso pode levar alguns minutos',
         duration: 5000
       });
 
@@ -388,7 +388,7 @@ export function ModelManager({
         return newSet;
       });
 
-      const errorMessage = err instanceof Error ? err.message : 'Download failed';
+      const errorMessage = err instanceof Error ? err.message : 'Falha no download';
       setModels(prev =>
         prev.map(model =>
           model.name === modelName ? { ...model, status: { Error: errorMessage } } : model
@@ -409,7 +409,7 @@ export function ModelManager({
     }
 
     const displayName = getDisplayName(modelName);
-    toast.success(`Switched to ${displayName}`, {
+    toast.success(`Alterado para ${displayName}`, {
       duration: 3000
     });
   };
@@ -425,7 +425,7 @@ export function ModelManager({
       setModels(modelList);
 
       toast.success(`${displayName} deleted`, {
-        description: 'Model removed to free up space',
+        description: 'Modelo removido para liberar espaço',
         duration: 3000
       });
 
@@ -436,7 +436,7 @@ export function ModelManager({
     } catch (err) {
       console.error('Failed to delete model:', err);
       toast.error(`Failed to delete ${displayName}`, {
-        description: err instanceof Error ? err.message : 'Delete failed',
+        description: err instanceof Error ? err.message : 'Falha ao excluir',
         duration: 4000
       });
     }
@@ -692,7 +692,7 @@ function ModelCard({
                         onDelete();
                       }}
                       className="text-gray-400 hover:text-red-600 transition-colors p-1"
-                      title="Delete model to free up space"
+                      title="Exclua o modelo para liberar espaço"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -711,7 +711,7 @@ function ModelCard({
                 }}
                 className="bg-blue-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors"
               >
-                Download
+                Baixar
               </button>
             )}
 
@@ -723,7 +723,7 @@ function ModelCard({
                 }}
                 className="bg-red-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-red-700 transition-colors"
               >
-                Retry
+                Tentar novamente
               </button>
             )}
 
@@ -736,7 +736,7 @@ function ModelCard({
                   }}
                   className="bg-orange-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-orange-700 transition-colors"
                 >
-                  Delete
+                  Excluir
                 </button>
                 <button
                   onClick={(e) => {
@@ -763,7 +763,7 @@ function ModelCard({
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-blue-600">
-                  {isCancelling ? 'Cancelling…' : 'Downloading...'}
+                  {isCancelling ? 'Cancelling…' : 'Baixando...'}
                 </span>
                 {!isCancelling && (
                   <span className="text-sm font-semibold text-blue-600">{Math.round(downloadProgress)}%</span>
@@ -780,9 +780,9 @@ function ModelCard({
                     onCancel();
                   }}
                   className="text-xs text-gray-600 hover:text-red-600 font-medium transition-colors px-2 py-1 rounded hover:bg-red-50"
-                  title="Cancel download"
+                  title="Cancelar download"
                 >
-                  Cancel
+                  Cancelar
                 </button>
               )}
             </div>
@@ -800,7 +800,7 @@ function ModelCard({
                   {formatFileSize(model.size_mb * downloadProgress / 100)} / {formatFileSize(model.size_mb)}
                 </>
               ) : (
-                'Downloading...'
+                'Baixando...'
               )}
             </p>
           </motion.div>

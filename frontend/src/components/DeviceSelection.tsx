@@ -248,9 +248,9 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
           {/*       ? 'bg-red-100 text-red-700 hover:bg-red-200' */}
           {/*       : 'bg-green-100 text-green-700 hover:bg-green-200' */}
           {/*   } disabled:pointer-events-none disabled:opacity-50`} */}
-          {/*   title={inputDevices.length === 0 ? 'No microphones available to test' : ''} */}
+          {/*   title={inputDevices.length === 0 ? 'Nenhum microfone disponível para testar' : ''} */}
           {/* > */}
-          {/*   {isMonitoring ? 'Stop Test' : 'Test Mic'} */}
+          {/*   {isMonitoring ? 'Parar teste' : 'Testar microfone'} */}
           {/* </button> */}
           <button
             onClick={handleRefresh}
@@ -274,13 +274,13 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
           <div className="flex items-center gap-2">
             <Mic className="h-4 w-4 text-gray-600" />
             <Label htmlFor="mic-selection" className="text-sm font-medium text-gray-700">
-              Microphone
+              Microfone
             </Label>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
-                  aria-label="About microphone selection"
+                  aria-label="Sobre a seleção de microfone"
                   className="text-gray-400 hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
                 >
                   <CircleHelp aria-hidden="true" className="h-4 w-4" />
@@ -297,7 +297,7 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
             disabled={disabled}
           >
             <SelectTrigger id="mic-selection" className="w-full">
-              <SelectValue placeholder="Select Microphone" />
+              <SelectValue placeholder="Selecionar microfone" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={encodeDeviceOption(null)}>Default Microphone</SelectItem>
@@ -362,13 +362,13 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
           <div className="flex items-center gap-2">
             <Speaker className="h-4 w-4 text-gray-600" />
             <Label htmlFor="system-selection" className="text-sm font-medium text-gray-700">
-              System Audio
+              Áudio do sistema
             </Label>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
-                  aria-label="About system audio selection"
+                  aria-label="Sobre a seleção de áudio do sistema"
                   className="text-gray-400 hover:text-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
                 >
                   <CircleHelp aria-hidden="true" className="h-4 w-4" />
@@ -386,7 +386,7 @@ export function DeviceSelection({ selectedDevices, onDeviceChange, disabled = fa
             disabled={disabled}
           >
             <SelectTrigger id="system-selection" className="w-full">
-              <SelectValue placeholder="Select System Audio" />
+              <SelectValue placeholder="Selecionar áudio do sistema" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={encodeDeviceOption(null)}>Default System Audio</SelectItem>

@@ -10,22 +10,22 @@ export function WelcomeStep() {
   const features = [
     {
       icon: Lock,
-      title: 'Your data never leaves your device',
+      title: 'Seus dados nunca saem do seu dispositivo',
     },
     {
       icon: Sparkles,
-      title: 'Intelligent summaries & insights',
+      title: 'Resumos e insights inteligentes',
     },
     {
       icon: Cpu,
-      title: 'Works offline, no cloud required',
+      title: 'Funciona offline, sem precisar de nuvem',
     },
   ];
 
   return (
     <OnboardingContainer
-      title="Welcome to Meetily"
-      description="Record. Transcribe. Summarize. All on your device."
+      title="Bem-vindo ao Escriba"
+      description="Grave. Transcreva. Resuma. Tudo no seu dispositivo."
       step={1}
       hideProgress={true}
     >

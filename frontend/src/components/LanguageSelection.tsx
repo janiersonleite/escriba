@@ -155,8 +155,8 @@ export function LanguageSelection({
 
       // Show success toast
       const languageName = selectedLang?.name || languageCode;
-      toast.success("Language preference saved", {
-        description: `Transcription language set to ${languageName}`
+      toast.success("Preferência de idioma salva", {
+        description: `Idioma da transcrição definido como ${languageName}`
       });
     } catch (error) {
       console.error('Failed to save language preference:', error);

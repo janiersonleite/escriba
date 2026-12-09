@@ -61,7 +61,7 @@ export function PermissionWarning({
             <div className="flex items-center gap-2">
               {!hasMicrophone && <Mic className="h-4 w-4" />}
               {!hasSystemAudio && <Speaker className="h-4 w-4" />}
-              {!hasMicrophone && !hasSystemAudio ? 'Permissions Required' : !hasMicrophone ? 'Microphone Permission Required' : 'System Audio Permission Required'}
+              {!hasMicrophone && !hasSystemAudio ? 'Permissões necessárias' : !hasMicrophone ? 'Permissão de microfone necessária' : 'Permissão de áudio do sistema necessária'}
             </div>
           </AlertTitle>
           {/* Action Buttons */}
@@ -116,8 +116,8 @@ export function PermissionWarning({
               <>
                 <p className="mb-3">
                   {hasMicrophone
-                    ? 'System audio capture is not available. You can still record with your microphone, but computer audio won\'t be captured.'
-                    : 'System audio capture is also not available.'}
+                    ? 'A captura do áudio do sistema não está disponível. Você ainda pode gravar com o microfone, mas o áudio do computador não será capturado.'
+                    : 'A captura do áudio do sistema também não está disponível.'}
                 </p>
                 {isMacOS && (
                   <div className="space-y-2 text-sm mb-4">

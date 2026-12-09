@@ -64,7 +64,7 @@ export function useCopyOperations({
     const allTranscripts = await fetchAllTranscripts(meeting.id);
 
     if (!allTranscripts.length) {
-      const error_msg = 'No transcripts available to copy';
+      const error_msg = 'Nenhuma transcrição disponível para copiar';
       console.log(error_msg);
       toast.error(error_msg);
       return;
@@ -91,7 +91,7 @@ export function useCopyOperations({
       .join('\n');
 
     await navigator.clipboard.writeText(header + date + fullTranscript);
-    toast.success("Transcript copied to clipboard");
+    toast.success("Transcrição copiada para a área de transferência");
 
     // Track copy analytics
     const wordCount = allTranscripts
@@ -181,7 +181,7 @@ export function useCopyOperations({
       await navigator.clipboard.writeText(fullMarkdown);
 
       console.log('✅ Successfully copied to clipboard!');
-      toast.success("Summary copied to clipboard");
+      toast.success("Resumo copiado para a área de transferência");
 
       // Track copy analytics
       await Analytics.trackCopy('summary', {

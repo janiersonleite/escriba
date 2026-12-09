@@ -61,7 +61,7 @@ export function HomebrewDatabaseDetector({ onImportSuccess, onDecline }: Homebre
         legacyDbPath: detectedPath,
       });
 
-      toast.success('Database imported successfully! Reloading...');
+      toast.success('Banco de dados importado com sucesso! Recarregando...');
 
       // Wait 1 second for user to see success, then reload window to refresh all data
       setTimeout(() => {

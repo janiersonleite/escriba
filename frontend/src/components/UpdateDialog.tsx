@@ -123,7 +123,7 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
       });
 
       console.log('[UpdateDialog] Update installed successfully');
-      toast.success('Update installed successfully. The app will restart...');
+      toast.success('Atualização instalada com sucesso. O app será reiniciado...');
 
       // Mark download as complete before closing
       setIsDownloading(false);
@@ -206,9 +206,9 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
           </DialogTitle>
           <DialogDescription>
             {isDownloading
-              ? 'Downloading the latest version...'
+              ? 'Baixando a versão mais recente...'
               : error
-              ? 'An error occurred while updating'
+              ? 'Ocorreu um erro durante a atualização'
               : `A new version (${updateInfo.version}) is available`}
           </DialogDescription>
         </DialogHeader>
@@ -288,7 +288,7 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
           )}
           {error && (
             <Button variant="outline" onClick={() => handleOpenChange(false)}>
-              Close
+              Fechar
             </Button>
           )}
         </DialogFooter>

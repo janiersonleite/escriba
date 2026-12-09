@@ -128,7 +128,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       const store = await Store.load('preferences.json');
       await store.set('show_recording_notification', enabled);
       await store.save();
-      toast.success('Preference saved');
+      toast.success('Preferência salva');
       await Analytics.track('recording_notification_preference_changed', {
         enabled: enabled.toString()
       });
@@ -150,7 +150,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       // Show success toast with device details
       const micDevice = prefs.preferred_mic_device ? cachedDeviceLabel(prefs.preferred_mic_device) : 'Default';
       const systemDevice = prefs.preferred_system_device ? cachedDeviceLabel(prefs.preferred_system_device) : 'Default';
-      toast.success("Device preferences saved", {
+      toast.success("Preferências de dispositivo salvas", {
         description: `Microphone: ${micDevice}, System Audio: ${systemDevice}`
       });
     } catch (error) {
@@ -184,7 +184,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       {/* Auto Save Toggle */}
       <div className="flex items-center justify-between p-4 border rounded-lg">
         <div className="flex-1">
-          <div className="font-medium">Save Audio Recordings</div>
+          <div className="font-medium">Salvar gravações de áudio</div>
           <div className="text-sm text-gray-600">
             Automatically save audio files when recording stops
           </div>
@@ -202,7 +202,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
           <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Save Location</div>
             <div className="text-sm text-gray-600 mb-3 break-all">
-              {preferences.save_folder || 'Default folder'}
+              {preferences.save_folder || 'Pasta padrão'}
             </div>
             <button
               onClick={handleOpenFolder}
@@ -228,7 +228,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       {!preferences.auto_save && (
         <div className="p-4 border rounded-lg bg-yellow-50">
           <div className="text-sm text-yellow-800">
-            Audio recording is disabled. Enable "Save Audio Recordings" to automatically save your meeting audio.
+            Audio recording is disabled. Enable "Salvar gravações de áudio" to automatically save your meeting audio.
           </div>
         </div>
       )}

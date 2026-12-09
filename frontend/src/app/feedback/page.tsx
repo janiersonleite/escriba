@@ -61,7 +61,7 @@ export default function FeedbackPage() {
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           Back
         </button>
-        <h1 className="mt-6 mb-8 text-2xl font-medium text-gray-900">Send Feedback</h1>
+        <h1 className="mt-6 mb-8 text-2xl font-medium text-gray-900">Enviar feedback</h1>
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
           {cards.map(card => (

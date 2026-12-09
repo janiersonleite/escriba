@@ -64,7 +64,7 @@ export function useMeetingData({ meeting, summaryData, onMeetingUpdated }: UseMe
         await handleSaveSummary(aiSummary);
       }
 
-      toast.success("Changes saved successfully");
+      toast.success("Alterações salvas com sucesso");
     } catch (error) {
       console.error('Failed to save changes:', error);
       toast.error("Failed to save changes", { description: String(error) });

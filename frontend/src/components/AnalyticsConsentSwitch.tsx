@@ -167,7 +167,7 @@ export default function AnalyticsConsentSwitch() {
           <div>
             <h4 className="font-semibold text-gray-800">Enable Analytics</h4>
             <p className="text-sm text-gray-600">
-              {isProcessing ? 'Updating...' : 'Off unless you choose to enable it'}
+              {isProcessing ? 'Atualizando...' : 'Desativado, a menos que você ative'}
             </p>
           </div>
           <div className="flex items-center gap-2 ml-4">
@@ -200,7 +200,7 @@ export default function AnalyticsConsentSwitch() {
                     variant="outline"
                     size="sm"
                     className="flex-shrink-0"
-                    title="Copy User ID"
+                    title="Copiar ID do usuário"
                   >
                     {isCopied ? (
                       <>
@@ -210,7 +210,7 @@ export default function AnalyticsConsentSwitch() {
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
+                        <span>Copiar</span>
                       </>
                     )}
                   </Button>

@@ -171,7 +171,7 @@ export function PreferenceSettings() {
           {/* <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Database</div>
             <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
-              {storageLocations?.database || 'Loading...'}
+              {storageLocations?.database || 'Carregando...'}
             </div>
             <button
               onClick={() => handleOpenFolder('database')}
@@ -186,7 +186,7 @@ export function PreferenceSettings() {
           {/* <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Whisper Models</div>
             <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
-              {storageLocations?.models || 'Loading...'}
+              {storageLocations?.models || 'Carregando...'}
             </div>
             <button
               onClick={() => handleOpenFolder('models')}
@@ -201,7 +201,7 @@ export function PreferenceSettings() {
           <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Meeting Recordings</div>
             <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
-              {storageLocations?.recordings || 'Loading...'}
+              {storageLocations?.recordings || 'Carregando...'}
             </div>
             <button
               onClick={() => handleOpenFolder('recordings')}

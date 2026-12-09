@@ -64,7 +64,7 @@ export function useTranscriptRecovery(): UseTranscriptRecoveryReturn {
                 meetingFolder: meeting.folderPath
               });
 
-              // If no audio files, clear folderPath to show "No audio" in UI
+              // If no audio files, clear folderPath to show "Sem áudio" in UI
               return {
                 ...meeting,
                 folderPath: hasAudio ? meeting.folderPath : undefined
@@ -157,7 +157,7 @@ export function useTranscriptRecovery(): UseTranscriptRecoveryReturn {
           status: 'none',
           chunk_count: 0,
           estimated_duration_seconds: 0,
-          message: 'No folder path available'
+          message: 'Nenhum caminho de pasta disponível'
         };
       }
 
@@ -188,8 +188,8 @@ export function useTranscriptRecovery(): UseTranscriptRecoveryReturn {
         await applyPinnedSummaryLanguageToMeeting(savedMeetingId);
       } catch (error) {
         console.warn('Failed to apply pinned summary language to recovered meeting:', error);
-        toast.warning('Could not apply default summary language', {
-          description: 'The recovered meeting was saved, but the default summary language was not applied.',
+        toast.warning('Não foi possível aplicar o idioma padrão do resumo', {
+          description: 'A reunião recuperada foi salva, mas o idioma padrão do resumo não foi aplicado.',
         });
       }
 

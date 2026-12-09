@@ -82,7 +82,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
         console.log('Tauri is initialized and ready, is_recording result:', result);
       } catch (error) {
         console.error('Tauri initialization error:', error);
-        alert('Failed to initialize recording. Please check the console for details.');
+        alert('Falha ao iniciar a gravação. Verifique o console para mais detalhes.');
       }
     };
     checkTauri();
@@ -90,7 +90,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
 
   const handleStartRecording = useCallback(async () => {
     if (isStarting || isValidatingModel || isStartingRecording) return;
-    console.log('Starting recording...');
+    console.log('Iniciando a gravação...');
     console.log('Selected devices:', selectedDevices);
     console.log('Meeting name:', meetingName);
     console.log('Current isRecording state:', isRecording);
@@ -122,23 +122,23 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
         setDeviceError({ title: 'Update Audio Device Selection', message: errorMsg });
       } else if (errorMsg.includes('microphone') || errorMsg.includes('mic') || errorMsg.includes('input')) {
         setDeviceError({
-          title: 'Microphone Not Available',
-          message: 'Unable to access your microphone. Please check that:\n• Your microphone is connected\n• The app has microphone permissions\n• No other app is using the microphone'
+          title: 'Microfone indisponível',
+          message: 'Não foi possível acessar o microfone. Verifique se:\n• O microfone está conectado\n• O app tem permissão de microfone\n• Nenhum outro app está usando o microfone'
         });
       } else if (errorMsg.includes('system audio') || errorMsg.includes('speaker') || errorMsg.includes('output')) {
         setDeviceError({
-          title: 'System Audio Not Available',
-          message: 'Unable to capture system audio. Please check that:\n• A virtual audio device (like BlackHole) is installed\n• The app has screen recording permissions (macOS)\n• System audio is properly configured'
+          title: 'Áudio do sistema indisponível',
+          message: 'Não foi possível capturar o áudio do sistema. Verifique se:\n• Um dispositivo de áudio virtual (como o BlackHole) está instalado\n• O app tem permissão de gravação de tela (macOS)\n• O áudio do sistema está configurado corretamente'
         });
       } else if (errorMsg.includes('permission')) {
         setDeviceError({
-          title: 'Permission Required',
-          message: 'Recording permissions are required. Please:\n• Grant microphone access in System Settings\n• Grant screen recording access for system audio (macOS)\n• Restart the app after granting permissions'
+          title: 'Permissão necessária',
+          message: 'As permissões de gravação são necessárias. Por favor:\n• Conceda acesso ao microfone nas Configurações do sistema\n• Conceda acesso à gravação de tela para o áudio do sistema (macOS)\n• Reinicie o app depois de conceder as permissões'
         });
       } else {
         setDeviceError({
-          title: 'Recording Failed',
-          message: 'Unable to start recording. Please check your audio device settings and try again.'
+          title: 'Falha na gravação',
+          message: 'Não foi possível iniciar a gravação. Verifique as configurações do dispositivo de áudio e tente novamente.'
         });
       }
     }
@@ -200,7 +200,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
       return;
     }
 
-    console.log('Stopping recording...');
+    console.log('Parando a gravação...');
 
     setIsStopping(true);
 
@@ -220,7 +220,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
       console.log('Recording paused successfully');
     } catch (error) {
       console.error('Failed to pause recording:', error);
-      alert('Failed to pause recording. Please check the console for details.');
+      alert('Falha ao pausar a gravação. Verifique o console para mais detalhes.');
     } finally {
       setIsPausing(false);
     }
@@ -238,7 +238,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
       console.log('Recording resumed successfully');
     } catch (error) {
       console.error('Failed to resume recording:', error);
-      alert('Failed to resume recording. Please check the console for details.');
+      alert('Falha ao retomar a gravação. Verifique o console para mais detalhes.');
     } finally {
       setIsResuming(false);
     }
@@ -343,7 +343,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
           {(isProcessing || isGloballyStopping) && !isParentProcessing ? (
             <div className="flex items-center space-x-2">
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900"></div>
-              <span className="text-sm text-gray-600">Processing recording...</span>
+              <span className="text-sm text-gray-600">Processando a gravação...</span>
             </div>
           ) : (
             <>
@@ -405,7 +405,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
                         </button>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>Start recording</p>
+                        <p>Iniciar gravação</p>
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -432,13 +432,13 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
                             {isPaused ? <Play size={16} /> : <Pause size={16} />}
                             {(isPausing || isResuming) && (
                               <div className="absolute -top-8 text-gray-600 font-medium text-xs">
-                                {isPausing ? 'Pausing...' : 'Resuming...'}
+                                {isPausing ? 'Pausando...' : 'Retomando...'}
                               </div>
                             )}
                           </button>
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>{isPaused ? 'Resume recording' : 'Pause recording'}</p>
+                          <p>{isPaused ? 'Retomar gravação' : 'Pausar gravação'}</p>
                         </TooltipContent>
                       </Tooltip>
 
@@ -456,13 +456,13 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
                             <Square size={16} />
                             {isStopping && (
                               <div className="absolute -top-8 text-gray-600 font-medium text-xs">
-                                Stopping...
+                                Parando...
                               </div>
                             )}
                           </button>
                         </TooltipTrigger>
                         <TooltipContent>
-                          <p>Stop recording</p>
+                          <p>Parar gravação</p>
                         </TooltipContent>
                       </Tooltip>
                     </>
@@ -490,7 +490,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
         {/* Show validation status only */}
         {isValidatingModel && (
           <div className="text-xs text-gray-600 text-center mt-2">
-            Validating speech recognition...
+            Validando o reconhecimento de voz...
           </div>
         )}
 
@@ -501,7 +501,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
             <button
               onClick={() => setDeviceError(null)}
               className="absolute right-3 top-3 text-red-600 hover:text-red-800 transition-colors"
-              aria-label="Close alert"
+              aria-label="Fechar alerta"
             >
               <X className="h-4 w-4" />
             </button>

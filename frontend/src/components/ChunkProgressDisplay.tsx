@@ -55,7 +55,7 @@ export function ChunkProgressDisplay({
   };
 
   const formatTimeRemaining = (ms?: number) => {
-    if (!ms || ms <= 0) return 'Calculating...';
+    if (!ms || ms <= 0) return 'Calculando...';
     return formatDuration(ms);
   };
 
@@ -97,7 +97,7 @@ export function ChunkProgressDisplay({
           </h3>
           {isPaused && (
             <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">
-              Paused
+              Pausado
             </span>
           )}
         </div>
@@ -124,7 +124,7 @@ export function ChunkProgressDisplay({
             onClick={onCancel}
             className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors"
           >
-            Cancel
+            Cancelar
           </button>
         </div>
       </div>

@@ -113,7 +113,7 @@ export default function RootLayout({
 
       if (showOnboarding) {
         toast.error("Please complete setup first", {
-          description: "You need to finish onboarding before you can start recording."
+          description: "Você precisa concluir a configuração inicial antes de começar a gravar."
         });
       } else {
         // If in main app, forward to useRecordingStart via window event
@@ -134,7 +134,7 @@ export default function RootLayout({
 
     if (!betaFeatures.importAndRetranscribe) {
       toast.error('Beta feature disabled', {
-        description: 'Enable "Import Audio & Retranscribe" in Settings > Beta to use this feature.'
+        description: 'Ative "Importar áudio e retranscrever" em Configurações > Beta para usar este recurso.'
       });
       return;
     }
@@ -151,7 +151,7 @@ export default function RootLayout({
       setShowImportDialog(true);
     } else if (paths.length > 0) {
       toast.error('Please drop an audio file', {
-        description: `Supported formats: ${getAudioFormatsDisplayList()}`
+        description: `Formatos suportados: ${getAudioFormatsDisplayList()}`
       });
     }
   }, []);

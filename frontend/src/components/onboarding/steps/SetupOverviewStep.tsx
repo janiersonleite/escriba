@@ -30,12 +30,12 @@ export function SetupOverviewStep() {
     {
       number: 1,
       type: 'transcription',
-      title: 'Download Transcription Engine',
+      title: 'Baixar mecanismo de transcrição',
     },
     {
       number: 2,
       type: 'summarization',
-      title: 'Download Summarization Engine',
+      title: 'Baixar mecanismo de resumo',
     },
   ];
 
@@ -45,8 +45,8 @@ export function SetupOverviewStep() {
 
   return (
     <OnboardingContainer
-      title="Setup Overview"
-      description="Meetily requires that you download the Transcription & Summarization AI models for the software to work."
+      title="Visão geral da configuração"
+      description="O Escriba precisa que você baixe os modelos de IA de transcrição e resumo para funcionar."
       step={2}
       totalSteps={isMac ? 4 : 3}
     >

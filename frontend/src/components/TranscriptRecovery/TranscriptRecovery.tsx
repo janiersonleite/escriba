@@ -86,7 +86,7 @@ export function TranscriptRecovery({
       onClose();
     } catch (error) {
       console.error('Recovery failed:', error);
-      alert('Failed to recover meeting. Please try again.');
+      alert('Falha ao recuperar a reunião. Tente novamente.');
     } finally {
       setIsRecovering(false);
     }
@@ -95,7 +95,7 @@ export function TranscriptRecovery({
   const handleDelete = async () => {
     if (!selectedMeetingId) return;
 
-    if (!confirm('Are you sure you want to delete this meeting? This cannot be undone.')) {
+    if (!confirm('Tem certeza de que deseja excluir esta reunião? Isso não pode ser desfeito.')) {
       return;
     }
 
@@ -106,7 +106,7 @@ export function TranscriptRecovery({
       setPreviewTranscripts([]);
     } catch (error) {
       console.error('Delete failed:', error);
-      alert('Failed to delete meeting. Please try again.');
+      alert('Falha ao excluir a reunião. Tente novamente.');
     } finally {
       setIsDeleting(false);
     }
@@ -154,11 +154,11 @@ export function TranscriptRecovery({
                         </p>
                       </div>
                       {meeting.folderPath ? (
-                        <span title="Audio available">
+                        <span title="Áudio disponível">
                           <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
                         </span>
                       ) : (
-                        <span title="No audio">
+                        <span title="Sem áudio">
                           <AlertCircle className="w-4 h-4 text-yellow-500 flex-shrink-0" />
                         </span>
                       )}
@@ -189,12 +189,12 @@ export function TranscriptRecovery({
                       {selectedMeeting.folderPath ? (
                         <span className="flex items-center gap-1 text-green-600">
                           <CheckCircle2 className="w-4 h-4" />
-                          Audio available
+                          Áudio disponível
                         </span>
                       ) : (
                         <span className="flex items-center gap-1 text-yellow-600">
                           <AlertCircle className="w-4 h-4" />
-                          No audio
+                          Sem áudio
                         </span>
                       )}
                     </div>
@@ -270,7 +270,7 @@ export function TranscriptRecovery({
             onClick={onClose}
             disabled={isRecovering || isDeleting}
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             variant="destructive"
@@ -285,7 +285,7 @@ export function TranscriptRecovery({
             ) : (
               <>
                 <Trash2 className="w-4 h-4 mr-2" />
-                Delete
+                Excluir
               </>
             )}
           </Button>
