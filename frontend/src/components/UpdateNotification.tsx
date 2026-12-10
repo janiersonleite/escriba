@@ -25,7 +25,7 @@ export function showUpdateNotification(updateInfo: UpdateInfo, onUpdateClick?: (
         <div>
           <p className="font-medium">Atualização disponível</p>
           <p className="text-sm text-muted-foreground">
-            Version {updateInfo.version} is now available
+            A versão {updateInfo.version} já está disponível
           </p>
         </div>
       </div>

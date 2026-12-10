@@ -13,6 +13,9 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -101,12 +104,23 @@ jobs:
       - name: Build Escriba installer
         shell: pwsh
         working-directory: frontend
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         run: |
+          # Sem a chave de assinatura (secret TAURI_SIGNING_PRIVATE_KEY) o instalador
+          # ainda é gerado, mas sem os arquivos usados pela atualização automática.
+          $extraConfig = @()
+          if ([string]::IsNullOrEmpty($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            Write-Warning "Secret TAURI_SIGNING_PRIVATE_KEY ausente: atualização automática desativada neste build."
+            '{"bundle":{"createUpdaterArtifacts":false}}' | Set-Content -Path "$env:RUNNER_TEMP/no-updater.json" -Encoding utf8NoBOM
+            $extraConfig = @("--config", "$env:RUNNER_TEMP/no-updater.json")
+          }
           $features = @()
           if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.vulkan }}" -eq "true") {
             $features = @("--features", "vulkan")
           }
-          pnpm exec tauri build --target x86_64-pc-windows-msvc --config "${{ steps.windows-portability.outputs.config }}" --bundles nsis,msi -- @features
+          pnpm exec tauri build --target x86_64-pc-windows-msvc --config "${{ steps.windows-portability.outputs.config }}" --bundles nsis,msi @extraConfig -- @features
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: List build artifacts
@@ -123,3 +137,45 @@ jobs:
             target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
           retention-days: 30
           if-no-files-found: error
+
+      - name: Publicar versão para atualização automática
+        # Cria o release "vX.Y.Z" apenas quando a versão (tauri.conf.json) ainda não foi publicada.
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: |
+          if ($env:HAS_KEY -ne "true") {
+            Write-Warning "Sem chave de assinatura: release não publicado."
+            exit 0
+          }
+          $version = (Get-Content frontend/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          gh release view $tag 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag já existe; nada a publicar (aumente a versão para lançar uma atualização)."
+            exit 0
+          }
+          $bundle = "target/x86_64-pc-windows-msvc/release/bundle"
+          $exe = Get-ChildItem "$bundle/nsis/*.exe" | Select-Object -First 1
+          $msi = Get-ChildItem "$bundle/msi/*.msi" | Select-Object -First 1
+          $sig = (Get-Content "$($exe.FullName).sig" -Raw).Trim()
+          $notesFile = "release-notes/$version.md"
+          $notes = if (Test-Path $notesFile) { Get-Content $notesFile -Raw } else { "Escriba $version" }
+          Set-Content -Path "$env:RUNNER_TEMP/notes.md" -Value $notes -Encoding utf8NoBOM
+          $manifest = [ordered]@{
+            version  = $version
+            notes    = $notes
+            pub_date = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            platforms = [ordered]@{
+              "windows-x86_64" = [ordered]@{
+                signature = $sig
+                url       = "https://github.com/${{ github.repository }}/releases/download/$tag/$($exe.Name)"
+              }
+            }
+          }
+          $manifest | ConvertTo-Json -Depth 6 | Set-Content -Path latest.json -Encoding utf8NoBOM
+          gh release create $tag $exe.FullName "$($exe.FullName).sig" $msi.FullName latest.json `
+            --target "${{ github.sha }}" --title "Escriba $version" --notes-file "$env:RUNNER_TEMP/notes.md"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

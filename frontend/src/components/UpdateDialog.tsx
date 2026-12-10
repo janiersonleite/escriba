@@ -13,6 +13,7 @@ import { updateService, UpdateInfo, UpdateProgress } from '@/services/updateServ
 import { check, Update } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { toast } from 'sonner';
+import { useRecordingState } from '@/contexts/RecordingStateContext';
 
 interface UpdateDialogProps {
   open: boolean;
@@ -25,6 +26,7 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
   const [progress, setProgress] = useState<UpdateProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [update, setUpdate] = useState<Update | null>(null);
+  const { isRecording } = useRecordingState();
 
   useEffect(() => {
     if (open && updateInfo?.available) {
@@ -38,11 +40,11 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
         if (updateResult?.available) {
           setUpdate(updateResult);
         } else {
-          setError('Update no longer available');
+          setError('A atualização não está mais disponível');
         }
       }).catch((err) => {
         console.error('Failed to get update object:', err);
-        setError('Failed to prepare update: ' + (err.message || 'Unknown error'));
+        setError('Falha ao preparar a atualização: ' + (err.message || 'erro desconhecido'));
       });
     } else {
       // Reset state when dialog closes
@@ -63,11 +65,11 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
           updateToUse = updateResult;
           setUpdate(updateResult);
         } else {
-          setError('Update not available');
+          setError('Atualização indisponível');
           return;
         }
       } catch (err: any) {
-        setError('Failed to get update: ' + (err.message || 'Unknown error'));
+        setError('Falha ao obter a atualização: ' + (err.message || 'erro desconhecido'));
         return;
       }
     }
@@ -135,9 +137,9 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
       await relaunch();
     } catch (err: any) {
       console.error('Update failed:', err);
-      setError(err.message || 'Failed to download or install update');
+      setError(err.message || 'Falha ao baixar ou instalar a atualização');
       setIsDownloading(false);
-      toast.error('Update failed: ' + (err.message || 'Unknown error'));
+      toast.error('Falha na atualização: ' + (err.message || 'erro desconhecido'));
     }
   };
 
@@ -209,7 +211,7 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
               ? 'Baixando a versão mais recente...'
               : error
               ? 'Ocorreu um erro durante a atualização'
-              : `A new version (${updateInfo.version}) is available`}
+              : `Há uma nova versão (${updateInfo.version}) disponível`}
           </DialogDescription>
         </DialogHeader>
 
@@ -218,20 +220,28 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
             <>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">Current Version:</span>
+                  <span className="text-muted-foreground">Versão atual:</span>
                   <span className="font-medium">{updateInfo.currentVersion}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">New Version:</span>
+                  <span className="text-muted-foreground">Nova versão:</span>
                   <span className="font-medium text-blue-600">{updateInfo.version}</span>
                 </div>
                 {updateInfo.date && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Release Date:</span>
+                    <span className="text-muted-foreground">Data de lançamento:</span>
                     <span className="font-medium">{formatDate(updateInfo.date)}</span>
                   </div>
                 )}
               </div>
+
+              {isRecording && (
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                  <p className="text-sm text-amber-800">
+                    Há uma gravação em andamento. Finalize a gravação antes de atualizar, pois o app será reiniciado.
+                  </p>
+                </div>
+              )}
 
               {updateInfo.body && (
                 <div className="bg-gray-50 rounded-lg p-3 max-h-40 overflow-y-auto">
@@ -253,7 +263,7 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
                   />
                 </div>
                 <div className="flex justify-between text-xs text-gray-600 mt-1">
-                  <span>{Math.round(progress.percentage)}% complete</span>
+                  <span>{Math.round(progress.percentage)}% concluído</span>
                   {progress.total > 0 && (
                     <span>
                       {formatBytes(progress.downloaded)} / {formatBytes(progress.total)}
@@ -278,9 +288,9 @@ export function UpdateDialog({ open, onOpenChange, updateInfo }: UpdateDialogPro
           {!isDownloading && !error && (
             <>
               <Button variant="outline" onClick={() => handleOpenChange(false)}>
-                Later
+                Depois
               </Button>
-              <Button onClick={handleDownloadAndInstall} className="bg-blue-600 hover:bg-blue-700">
+              <Button onClick={handleDownloadAndInstall} disabled={isRecording} className="bg-blue-600 hover:bg-blue-700">
                 <Download className="h-4 w-4 mr-2" />
                 Baixar e instalar
               </Button>

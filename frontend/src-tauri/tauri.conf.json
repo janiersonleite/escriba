@@ -1,7 +1,7 @@
 {
     "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
     "productName": "Escriba",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "identifier": "br.com.janierson.escriba",
     "build": {
         "frontendDist": "../out",
@@ -94,7 +94,7 @@
             "app",
             "dmg"
         ],
-        "createUpdaterArtifacts": false,
+        "createUpdaterArtifacts": true,
         "icon": [
             "icons/icon.png",
             "icons/icon_512x512.png",
@@ -128,7 +128,7 @@
     },
     "plugins": {
         "updater": {
-            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVDQTYzMUQ3ODc5N0M4MkEKUldRcXlKZUgxekdtN09DRkVWSHNpZlJseEVOUmpNd1dDSTNaLzZ3MXJGTnY3WW1pdnlOYjBpbkIK",
+            "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcxMjBBOUYwNDRERTcyOTMKUldTVGN0NUU4S2tnY2E3Nk9WWFlOdGNoMVpKUjRVeWFzeGYyZEhBcXJkVkh1ZElTMlQyaGJXLzEK",
             "endpoints": [
                 "https://github.com/janiersonleite/escriba/releases/latest/download/latest.json"
             ]

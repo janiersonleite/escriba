@@ -41,7 +41,7 @@ export function About() {
             }
         } catch (error: any) {
             console.error('Failed to check for updates:', error);
-            toast.error('Failed to check for updates: ' + (error.message || 'Unknown error'));
+            toast.error('Falha ao verificar atualizações: ' + (error.message || 'erro desconhecido'));
         } finally {
             setIsChecking(false);
         }
@@ -87,7 +87,7 @@ export function About() {
                     </Button>
                     {updateInfo?.available && (
                         <div className="mt-2 text-xs text-blue-600">
-                            Update available: v{updateInfo.version}
+                            Atualização disponível: v{updateInfo.version}
                         </div>
                     )}
                 </div>
