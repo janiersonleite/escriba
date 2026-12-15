@@ -8,6 +8,11 @@ import { cachedDeviceLabel } from '@/lib/audioDevices';
 import { toast } from 'sonner';
 import { useRecordingState } from '@/contexts/RecordingStateContext';
 import { useConfig } from '@/contexts/ConfigContext';
+import {
+  AUTO_STOP_MINUTES_OPTIONS,
+  getAutoStopPrefs,
+  setAutoStopPrefs,
+} from '@/lib/autoStopPrefs';
 
 export interface RecordingPreferences {
   device_selection_version: [number, number];
@@ -34,6 +39,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [showRecordingNotification, setShowRecordingNotification] = useState(true);
+  const [autoStop, setAutoStop] = useState(getAutoStopPrefs);
   const { isRecording } = useRecordingState();
   const { setSelectedDevices } = useConfig();
 
@@ -175,7 +181,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-4">Recording Settings</h3>
+        <h3 className="text-lg font-semibold mb-4">Configurações de gravação</h3>
         <p className="text-sm text-gray-600 mb-6">
           Configure como as gravações de áudio são salvas durante as reuniões.
         </p>
@@ -200,7 +206,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       {preferences.auto_save && (
         <div className="space-y-4">
           <div className="p-4 border rounded-lg bg-gray-50">
-            <div className="font-medium mb-2">Save Location</div>
+            <div className="font-medium mb-2">Local de salvamento</div>
             <div className="text-sm text-gray-600 mb-3 break-all">
               {preferences.save_folder || 'Pasta padrão'}
             </div>
@@ -215,10 +221,10 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
 
           <div className="p-4 border rounded-lg bg-blue-50">
             <div className="text-sm text-blue-800">
-              <strong>File Format:</strong> {preferences.file_format.toUpperCase()} files
+              <strong>Formato do arquivo:</strong> {preferences.file_format.toUpperCase()}
             </div>
             <div className="text-xs text-blue-600 mt-1">
-              Recordings are saved with timestamp: recording_YYYYMMDD_HHMMSS.{preferences.file_format}
+              As gravações são salvas com data e hora: recording_YYYYMMDD_HHMMSS.{preferences.file_format}
             </div>
           </div>
         </div>
@@ -228,7 +234,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       {!preferences.auto_save && (
         <div className="p-4 border rounded-lg bg-yellow-50">
           <div className="text-sm text-yellow-800">
-            Audio recording is disabled. Enable "Salvar gravações de áudio" to automatically save your meeting audio.
+            A gravação de áudio está desativada. Ative "Salvar gravações de áudio" para guardar automaticamente o áudio das reuniões.
           </div>
         </div>
       )}
@@ -236,7 +242,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
       {/* Recording Notification Toggle */}
       <div className="flex items-center justify-between p-4 border rounded-lg">
         <div className="flex-1">
-          <div className="font-medium">Recording Start Notification</div>
+          <div className="font-medium">Aviso de início de gravação</div>
           <div className="text-sm text-gray-600">
             Mostrar lembrete para avisar os participantes quando a gravação começar
           </div>
@@ -247,10 +253,47 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
         />
       </div>
 
+      {/* Encerramento automático por silêncio */}
+      <div className="p-4 border rounded-lg space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <div className="font-medium">Encerrar gravação esquecida</div>
+            <div className="text-sm text-gray-600">
+              Se ninguém falar por um tempo, o Escriba avisa, encerra a gravação e corta o silêncio do final do áudio
+            </div>
+          </div>
+          <Switch
+            checked={autoStop.enabled}
+            onCheckedChange={(checked) => {
+              setAutoStopPrefs({ enabled: checked });
+              setAutoStop(getAutoStopPrefs());
+            }}
+          />
+        </div>
+        {autoStop.enabled && (
+          <div className="flex items-center gap-3 text-sm text-gray-700">
+            <span>Avisar após</span>
+            <select
+              value={autoStop.minutes}
+              onChange={(e) => {
+                setAutoStopPrefs({ minutes: Number(e.target.value) });
+                setAutoStop(getAutoStopPrefs());
+              }}
+              className="border border-gray-300 rounded-md px-2 py-1 bg-white"
+            >
+              {AUTO_STOP_MINUTES_OPTIONS.map((m) => (
+                <option key={m} value={m}>{m} minutos</option>
+              ))}
+            </select>
+            <span>sem fala</span>
+          </div>
+        )}
+      </div>
+
       {/* Device Preferences */}
       <div className="space-y-4">
         <div className="border-t pt-6">
-          <h4 className="text-base font-medium text-gray-900 mb-4">Default Audio Devices</h4>
+          <h4 className="text-base font-medium text-gray-900 mb-4">Dispositivos de áudio padrão</h4>
           <p className="text-sm text-gray-600 mb-4">
             Defina o microfone e o dispositivo de áudio do sistema preferidos para gravar. Eles serão selecionados automaticamente ao iniciar novas gravações.
           </p>

@@ -389,6 +389,81 @@ pub async fn cleanup_checkpoints(meeting_folder: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Corta o final do áudio de uma reunião.
+///
+/// Usado quando a gravação foi esquecida ligada depois do fim da reunião:
+/// mantém apenas os primeiros `keep_seconds` segundos de `audio.mp4` (sem recodificar)
+/// e ajusta `duration_seconds` em `metadata.json`. Retorna a nova duração em segundos.
+#[tauri::command]
+pub async fn trim_recording_audio(meeting_folder: String, keep_seconds: f64) -> Result<f64, String> {
+    if !keep_seconds.is_finite() || keep_seconds < 1.0 {
+        return Err("Duração inválida para o corte do áudio".to_string());
+    }
+
+    let folder_path = PathBuf::from(&meeting_folder);
+    let audio_path = folder_path.join("audio.mp4");
+    if !audio_path.exists() {
+        return Err("Arquivo de áudio da reunião não encontrado".to_string());
+    }
+
+    let trimmed_path = folder_path.join("audio_trimmed.tmp.mp4");
+    let audio_str = audio_path.to_str().ok_or("Caminho de áudio inválido")?.to_string();
+    let trimmed_str = trimmed_path.to_str().ok_or("Caminho de áudio inválido")?.to_string();
+    let keep_str = format!("{:.2}", keep_seconds);
+
+    let ffmpeg_path = find_ffmpeg_path()
+        .ok_or_else(|| "FFmpeg não encontrado para cortar o áudio.".to_string())?;
+
+    let mut command = std::process::Command::new(ffmpeg_path);
+    command.args(&[
+        "-i", audio_str.as_str(),
+        "-t", keep_str.as_str(),
+        "-c", "copy",
+        "-y",
+        trimmed_str.as_str(),
+    ]);
+
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+
+    let output = command
+        .output()
+        .map_err(|e| format!("Falha ao executar o FFmpeg: {}", e))?;
+
+    if !output.status.success() || !trimmed_path.exists() {
+        let _ = std::fs::remove_file(&trimmed_path);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(format!("FFmpeg não conseguiu cortar o áudio: {}", stderr));
+    }
+
+    if let Err(e) = std::fs::rename(&trimmed_path, &audio_path) {
+        let _ = std::fs::remove_file(&trimmed_path);
+        return Err(format!("Não foi possível substituir o áudio cortado: {}", e));
+    }
+
+    // Ajusta a duração registrada em metadata.json (se existir).
+    let metadata_path = folder_path.join("metadata.json");
+    if let Ok(raw) = std::fs::read_to_string(&metadata_path) {
+        if let Ok(mut value) = serde_json::from_str::<serde_json::Value>(&raw) {
+            let old_duration = value
+                .get("duration_seconds")
+                .and_then(|v| v.as_f64())
+                .unwrap_or(keep_seconds);
+            value["duration_seconds"] = serde_json::json!(old_duration.min(keep_seconds));
+            if let Ok(updated) = serde_json::to_string_pretty(&value) {
+                let _ = std::fs::write(&metadata_path, updated);
+            }
+        }
+    }
+
+    info!("Audio trimmed to {} seconds", keep_str);
+    Ok(keep_seconds)
+}
+
 /// Check if a meeting folder has audio checkpoint files
 /// Returns true if .checkpoints/ directory exists and contains .mp4 files
 #[tauri::command]
